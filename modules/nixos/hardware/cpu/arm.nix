@@ -1,4 +1,4 @@
-{ ... }:
+{ bootloader, ... }:
 {
-	imports = [ ./bootloader/systemd-boot.nix ];
+	imports = [ ./bootloader/${if bootloader == null then "systemd-boot" else bootloader}.nix ];
 }

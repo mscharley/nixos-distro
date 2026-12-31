@@ -1,7 +1,7 @@
-{ distro-inputs, ... }:
+{ distro-inputs, bootloader, ... }:
 {
 	imports = [
 		distro-inputs.nixos-hardware.nixosModules.common-cpu-intel
-		./bootloader/secureboot.nix
+		./bootloader/${if bootloader == null then "secureboot" else bootloader}.nix
 	];
 }

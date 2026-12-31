@@ -12,6 +12,8 @@ in
   users ? [ ],
   # https://github.com/NixOS/nixos-hardware?tab=readme-ov-file#list-of-profiles
   hardwareProfile ? null,
+  # A file name in modules/nixos/hardware/cpu/bootloader, without `.nix`. Null uses the default of the CPU module.
+  bootloader ? null,
   hardware ? [ ],
   extraDesktops ? [ ],
   roles ? [ ],
@@ -58,7 +60,7 @@ let
     ];
   };
   specialArgs = {
-    inherit desktop cpu gpu;
+    inherit desktop cpu gpu bootloader;
     platform = "nixos";
     distro-inputs = inputs;
   };

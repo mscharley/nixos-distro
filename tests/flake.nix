@@ -60,6 +60,16 @@
         modules = [ ./dummy-hardware.nix ];
         allowUnfreePackages = allowUnfreePackages;
       };
+      nixosConfigurations.raspberry-pi = distro.lib.genSystem {
+        hostname = "raspberry-pi";
+        system = "aarch64-linux";
+        formFactor = "server";
+        cpu = "arm";
+        hardwareProfile = "raspberry-pi-5";
+        bootloader = "extlinux";
+        modules = [ ./dummy-hardware.nix ];
+        allowUnfreePackages = allowUnfreePackages;
+      };
       darwinConfigurations.mac = distro.lib.genDarwinSystem {
         username = "tester";
         system = "aarch64-darwin";

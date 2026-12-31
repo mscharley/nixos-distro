@@ -22,6 +22,9 @@ jobs:
     - name: Test ARM build
       working-directory: ./tests
       run: nix eval '.#nixosConfigurations."arm".config.system.build.toplevel'
+    - name: Test Raspberry Pi build
+      working-directory: ./tests
+      run: nix eval '.#nixosConfigurations."raspberry-pi".config.system.build.toplevel'
     - name: Test darwin eval
       working-directory: ./tests
       # Eval-only: a Linux runner can't build a darwin closure, but cross-system module
