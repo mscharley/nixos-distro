@@ -62,7 +62,7 @@ in
         sudo.enable = false;
         sudo-rs.enable = true;
       };
-      services.fwupd.enable = true;
+      services.fwupd.enable = lib.mkDefault true;
 
       # Open ports in the firewall.
       # networking.firewall.allowedTCPPorts = [ ... ];
